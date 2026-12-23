@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Row } from './ui.js'
+import { Button, Input, Row } from './ui.js'
 
 export const QuoteForm = ({ onAdd }) => {
   const [text, setText] = useState('')
@@ -16,9 +16,9 @@ export const QuoteForm = ({ onAdd }) => {
   return (
     <form onSubmit={onSubmit}>
       <Row>
-        <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Цитата" />
-        <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Заметка" />
-        <button>Добавить цитату</button>
+        <Input value={text} onChange={(e) => setText(e.target.value)} placeholder="Цитата" />
+        <Input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Заметка" />
+        <Button $primary>Добавить цитату</Button>
       </Row>
     </form>
   )

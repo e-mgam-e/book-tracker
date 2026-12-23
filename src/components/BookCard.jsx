@@ -1,6 +1,8 @@
+import { STATUSES } from '../constants.js'
 import { useUpdateBooks } from '../hooks/useBooks.js'
 import { QuoteBlock } from './QuoteBlock.jsx'
-import { Card, Cover, Row } from './ui.js'
+import { Rating } from './Rating.jsx'
+import { Button, Card, Cover, Input, Muted, Row } from './ui.js'
 
 export const BookCard = ({ book }) => {
   const { mutate: updateBooks } = useUpdateBooks()
@@ -16,27 +18,36 @@ export const BookCard = ({ book }) => {
     }
   }
 
+  const progress = book.totalPages ? Math.round((book.page / book.totalPages) * 100) : 0
+
   return (
     <Card>
       {book.cover && <Cover src={book.cover} alt={book.title} />}
       <div>
         <h3>{book.title}</h3>
-        <p>{book.author}</p>
+        <Muted>{book.author}</Muted>
         <Row>
           <select value={book.status} onChange={(e) => updateBook({ status: e.target.value })}>
-            <option value="planned">В планах</option>
-            <option value="reading">Читаю</option>
-            <option value="done">Прочитано</option>
+            {Object.entries(STATUSES).map(([key, label]) => (
+              <option key={key} value={key}>{label}</option>
+            ))}
           </select>
-          <button onClick={removeBook}>Удалить</button>
+          <Button onClick={removeBook}>Удалить</Button>
         </Row>
         <Row>
           Страница
-          <input type="number" min="0" value={book.page} onChange={(e) => updateBook({ page: Number(e.target.value) })} />
+          <Input type="number" min="0" value={book.page} onChange={(e) => updateBook({ page: Number(e.target.value) })} />
           из
-          <input type="number" min="0" value={book.totalPages} onChange={(e) => updateBook({ totalPages: Number(e.target.value) })} />
+          <Input type="number" min="0" value={book.totalPages} onChange={(e) => updateBook({ totalPages: Number(e.target.value) })} />
+          <span>{progress}%</span>
         </Row>
         <progress value={book.page} max={book.totalPages || 1} />
+        <Rating value={book.rating} onChange={(rating) => updateBook({ rating })} />
+        <textarea
+          defaultValue={book.review}
+          placeholder="Заметка о книге"
+          onBlur={(e) => updateBook({ review: e.target.value })}
+        />
         <QuoteBlock quotes={book.quotes} onChange={(quotes) => updateBook({ quotes })} />
       </div>
     </Card>

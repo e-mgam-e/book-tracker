@@ -1,5 +1,7 @@
-const KEY = 'books'
+export const load = (key, fallback) => JSON.parse(localStorage.getItem(key)) ?? fallback
 
-export const getBooks = () => JSON.parse(localStorage.getItem(KEY)) ?? []
+export const save = (key, value) => localStorage.setItem(key, JSON.stringify(value))
 
-export const saveBooks = (books) => localStorage.setItem(KEY, JSON.stringify(books))
+export const getBooks = () => load('books', [])
+
+export const saveBooks = (books) => save('books', books)

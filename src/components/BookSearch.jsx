@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useBookSearch } from '../hooks/useBookSearch.js'
 import { useUpdateBooks } from '../hooks/useBooks.js'
-import { Row } from './ui.js'
+import { Button, Input, Muted, Row } from './ui.js'
 
 export const BookSearch = () => {
   const [text, setText] = useState('')
@@ -15,7 +15,7 @@ export const BookSearch = () => {
   }
 
   const addBook = (book) => {
-    const newBook = { ...book, status: 'planned', page: 0, quotes: [] }
+    const newBook = { ...book, status: 'planned', page: 0, rating: 0, review: '', quotes: [] }
     updateBooks((books) =>
       books.some((item) => item.id === book.id) ? books : [...books, newBook],
     )
@@ -27,17 +27,17 @@ export const BookSearch = () => {
     <section>
       <form onSubmit={onSubmit}>
         <Row>
-          <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Название книги" />
-          <button>Найти</button>
+          <Input value={text} onChange={(e) => setText(e.target.value)} placeholder="Название книги" />
+          <Button $primary>Найти</Button>
         </Row>
       </form>
-      {isFetching && <p>Ищем...</p>}
-      {isError && <p>Не удалось выполнить поиск</p>}
-      {results?.length === 0 && <p>Ничего не найдено</p>}
+      {isFetching && <Muted>Ищем...</Muted>}
+      {isError && <Muted>Не удалось выполнить поиск</Muted>}
+      {results?.length === 0 && <Muted>Ничего не найдено</Muted>}
       {results?.map((book) => (
         <Row key={book.id}>
           <span>{book.title} — {book.author}</span>
-          <button onClick={() => addBook(book)}>Добавить</button>
+          <Button onClick={() => addBook(book)}>Добавить</Button>
         </Row>
       ))}
     </section>
